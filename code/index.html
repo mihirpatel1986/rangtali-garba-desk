@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rangtali Garba pass desk management system">
+  <title>Rangtali Garba | Pass Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Rangtali Garba home">
+        <span class="brand-mark">✺</span>
+        <span><strong>RANGTALI</strong><small>GARBA PASS DESK</small></span>
+      </a>
+      <div class="event-chip"><span class="live-dot"></span> NAVRATRI · TONIGHT</div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-section="passes"><span>▦</span>1. Passes</button>
+        <button class="nav-item" data-section="new-sale"><span>＋</span>2. New sale</button>
+        <button class="nav-item" data-section="sales"><span>▤</span>3. Sales</button>
+        <button class="nav-item" data-section="report"><span>◫</span>4. Report</button>
+        <button class="nav-item" data-section="schedule"><span>◷</span>5. Schedule</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Keep the rhythm going.</strong><p>Track every pass, sale and cancellation from one desk.</p></div>
+        <span class="sidebar-foot">RANGTALI GARBA · M1-A1</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">SOLA, AHMEDABAD</p><h1 id="page-title">Pass overview</h1></div>
+        <div class="topbar-right"><span class="date-pill" id="today-label">NAVRATRI NIGHT</span><span class="avatar">RG</span></div>
+      </header>
+
+      <section class="page-section active" id="section-passes">
+        <div class="welcome-banner">
+          <div><p class="eyebrow light">WELCOME TO RANGTALI</p><h2>Make every pass count.</h2><p>Live availability for tonight's Garba celebration.</p></div>
+          <div class="banner-art" aria-hidden="true">✺</div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">LIVE INVENTORY</p><h2>Pass categories</h2></div><span class="muted" id="inventory-summary">Loading inventory…</span></div>
+        <div class="pass-grid" id="pass-cards"></div>
+        <div class="info-strip"><span class="info-icon">i</span><p><strong>Booking rules:</strong> 10% discount on 5 or more passes. Car parking is ₹100 per sale. Maximum 6 passes per sale.</p></div>
+      </section>
+
+      <section class="page-section" id="section-new-sale" hidden>
+        <div class="section-heading"><div><p class="eyebrow">COUNTER CHECKOUT</p><h2>Create a new sale</h2><p class="muted">Enter customer details and select the pass quantity.</p></div></div>
+        <div class="form-layout">
+          <form class="panel sale-form" id="sale-form" novalidate>
+            <div class="panel-title"><span class="step-number">01</span><div><h3>Customer details</h3><p>Who are we welcoming tonight?</p></div></div>
+            <div class="field-grid">
+              <label class="field full">Customer name<input id="customer-name" name="name" type="text" minlength="2" maxlength="40" placeholder="e.g. Aarav Shah" required></label>
+              <label class="field full">Phone number<input id="customer-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></label>
+            </div>
+            <div class="panel-title second-title"><span class="step-number">02</span><div><h3>Pass selection</h3><p>Choose a category and quantity.</p></div></div>
+            <div class="field-grid">
+              <label class="field">Pass category<select id="category" name="category" required><option value="">Select category</option><option value="Single">Single · ₹400</option><option value="Couple">Couple · ₹700</option><option value="Kids">Kids · ₹150</option></select></label>
+              <label class="field">Number of passes<input id="passes" name="passes" type="number" min="1" max="6" step="1" value="1" required></label>
+            </div>
+            <label class="parking-option"><input id="parking" name="parking" type="checkbox"><span><strong>Add car parking</strong><small>Additional ₹100 per sale</small></span><b>+ ₹100</b></label>
+            <div id="form-error" class="message error" role="alert" hidden></div>
+            <button class="button button-primary submit-button" type="submit">Complete sale <span>→</span></button>
+          </form>
+          <aside class="panel summary-panel">
+            <p class="eyebrow">ORDER SUMMARY</p><h3>Sale estimate</h3>
+            <div class="summary-line"><span>Pass subtotal</span><strong id="estimate-subtotal">₹400.00</strong></div>
+            <div class="summary-line"><span>Group discount</span><strong class="discount" id="estimate-discount">− ₹0.00</strong></div>
+            <div class="summary-line"><span>Car parking</span><strong id="estimate-parking">₹0.00</strong></div>
+            <div class="summary-total"><span>Payable total</span><strong id="estimate-total">₹400.00</strong></div>
+            <p class="summary-note">10% group discount applies automatically when you book 5 or more passes.</p>
+            <div id="receipt" class="receipt" hidden></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-sales" hidden>
+        <div class="section-heading"><div><p class="eyebrow">TRANSACTION HISTORY</p><h2>All sales</h2><p class="muted">Review bookings and process cancellations.</p></div><button class="button button-quiet" id="reset-day">↻ Reset day</button></div>
+        <div class="panel table-panel">
+          <div class="table-toolbar"><div><strong>Sales register</strong><span class="muted" id="sales-count">0 records</span></div><input class="search-input" id="sales-search" type="search" placeholder="Search name or phone…" aria-label="Search sales"></div>
+          <div class="table-wrap"><table><thead><tr><th>SALE ID</th><th>CUSTOMER</th><th>PASS</th><th>QTY</th><th>PAYABLE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="sales-table-body"></tbody></table></div>
+          <p class="empty-state" id="sales-empty" hidden>No sale found.</p>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-report" hidden>
+        <div class="section-heading"><div><p class="eyebrow">END-OF-NIGHT SUMMARY</p><h2>Sales report</h2><p class="muted">Collections exclude refunded cancelled sales.</p></div></div>
+        <div class="report-stats" id="report-stats"></div>
+        <div class="panel table-panel"><div class="table-toolbar"><strong>Category performance</strong><span class="muted">Live totals</span></div>
+          <div class="table-wrap"><table><thead><tr><th>CATEGORY</th><th>SOLD / PLACES</th><th>FILLED</th><th>COLLECTION</th></tr></thead><tbody id="report-table-body"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-schedule" hidden>
+        <div class="section-heading"><div><p class="eyebrow">TONIGHT'S PROGRAM</p><h2>Garba schedule</h2><p class="muted">Stay in step with the evening's celebrations.</p></div><button class="button button-quiet" id="reload-schedule">↻ Reload schedule</button></div>
+        <div class="panel schedule-panel"><div id="schedule-content"><p class="muted">Open this section to load tonight's schedule.</p></div></div>
+      </section>
+
+      <footer class="app-footer"><span>© Rangtali Garba · Sola, Ahmedabad</span><span>Pass desk management <b>•</b> M1-A1</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
